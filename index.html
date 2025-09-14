@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Header Section -->
+        <header class="quiz-header">
+            <div class="quiz-title">
+                <h1>Knowledge Quiz</h1>
+                <p>Test your knowledge with our interactive quiz</p>
+            </div>
+                <div class="quiz-info">
+                <div class="timer-container">
+                    <span class="timer-label">Time Left:</span>
+                    <span class="timer" id="timer">10:00</span>
+                    <div class="countdown-display" id="countdownDisplay" style="display: none;">
+                        <span class="countdown-number" id="countdownNumber">10</span>
+                    </div>
+                </div>
+                <div class="sound-controls">
+                    <button class="sound-btn" id="soundBtn" title="Toggle Countdown Sounds">
+                        <span class="sound-icon">🔊</span>
+                    </button>
+                </div>
+                <div class="progress-container">
+                    <span class="progress-label">Progress:</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Question 1 of 10</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quiz Content -->
+        <main class="quiz-content">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-card">
+                    <h2>Welcome to the Quiz!</h2>
+                    <p>This quiz contains 10 multiple-choice questions.</p>
+                    <p>You have 10 minutes to complete it.</p>
+                    <div class="rules">
+                        <h3>Rules:</h3>
+                        <ul>
+                            <li>Answer all questions to the best of your ability</li>
+                            <li>Don't switch tabs or minimize the window</li>
+                            <li>Right-click is disabled during the quiz</li>
+                            <li>Timer will auto-submit when time runs out</li>
+                        </ul>
+                    </div>
+                    <button class="start-btn" id="startBtn">Start Quiz</button>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="quiz-screen" id="quizScreen" style="display: none;">
+                <div class="question-card">
+                    <div class="question-number" id="questionNumber">Question 1</div>
+                    <div class="question-text" id="questionText">
+                        What is the capital of France?
+                    </div>
+                    <div class="options-container" id="optionsContainer">
+                        <!-- Options will be dynamically generated -->
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="nav-btn" id="nextBtn" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen" id="resultsScreen" style="display: none;">
+                <div class="results-card">
+                    <h2>Quiz Completed!</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-number" id="scoreNumber">0</span>
+                            <span class="score-total">/ 10</span>
+                        </div>
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                    </div>
+                    <div class="score-message" id="scoreMessage">
+                        Great job! You did well on this quiz.
+                    </div>
+                    <div class="time-taken" id="timeTaken">Time taken: 0 minutes</div>
+                    <button class="restart-btn" id="restartBtn">Take Quiz Again</button>
+                </div>
+            </div>
+
+            <!-- Termination Screen -->
+            <div class="termination-screen" id="terminationScreen" style="display: none;">
+                <div class="termination-card">
+                    <h2>Quiz Terminated</h2>
+                    <p>Test terminated due to tab change.</p>
+                    <p>Please refresh the page to restart the quiz.</p>
+                    <button class="refresh-btn" onclick="location.reload()">Refresh Page</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
